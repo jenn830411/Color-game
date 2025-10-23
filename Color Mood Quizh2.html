@@ -1,0 +1,30 @@
+<h2>🎨 Color Mood Quiz</h2>
+<p>Choose your favorite color:</p>
+
+<div class="color-options">
+  <button class="mood-btn" style="background-color:#FF4C4C;">Red</button>
+  <button class="mood-btn" style="background-color:#4C9AFF;">Blue</button>
+  <button class="mood-btn" style="background-color:#FFD93D;">Yellow</button>
+  <button class="mood-btn" style="background-color:#4CFF88;">Green</button>
+  <button class="mood-btn" style="background-color:#B14CFF;">Purple</button>
+</div>
+
+<div class="mood-feedback" id="moodFeedback" style="margin-top:20px; font-size:18px; font-weight:bold;"></div>
+
+<script>
+const moods = {
+  "Red": "You are energetic and confident. You like excitement and challenges.",
+  "Blue": "You are calm and thoughtful. You enjoy peace and focus.",
+  "Yellow": "You are cheerful and creative. You like fun and happiness.",
+  "Green": "You are balanced and harmonious. You enjoy nature and comfort.",
+  "Purple": "You are imaginative and unique. You like creativity and luxury."
+};
+
+document.querySelectorAll('.mood-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const color = btn.textContent;
+    const feedback = moods[color];
+    document.getElementById('moodFeedback').textContent = `You chose ${color}. ${feedback}`;
+  });
+});
+</script>
